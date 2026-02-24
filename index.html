@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pour Aminata ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background: linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:'Dancing Script',cursive;
+    overflow:hidden;
+}
+
+/* ENVELOPPE */
+.envelope-container{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    cursor:pointer;
+    z-index:3;
+}
+
+.envelope{
+    width:250px;
+    height:160px;
+    background:#c0392b;
+    position:relative;
+    border-radius:5px;
+}
+
+.flap{
+    position:absolute;
+    top:0;
+    left:0;
+    width:0;
+    height:0;
+    border-left:125px solid transparent;
+    border-right:125px solid transparent;
+    border-bottom:80px solid #e74c3c;
+    transform-origin:top;
+    transition:1s;
+}
+
+.envelope.open .flap{
+    transform:rotateX(180deg);
+}
+
+/* LETTRE */
+.letter{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%) scale(0);
+    background:#fffaf0;
+    width:80%;
+    max-width:800px;
+    max-height:80vh;
+    padding:50px;
+    border-radius:10px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.3);
+    opacity:0;
+    transition:1.5s;
+    z-index:2;
+    overflow-y:auto;
+}
+
+.letter.show{
+    transform:translate(-50%,-50%) scale(1);
+    opacity:1;
+}
+
+h1{
+    text-align:center;
+    font-size:42px;
+    color:#c0392b;
+}
+
+#text{
+    font-size:24px;
+    line-height:1.8;
+    color:#5a2a27;
+    white-space:pre-line;
+}
+
+.signature{
+    text-align:right;
+    margin-top:30px;
+    font-size:26px;
+    color:#c0392b;
+}
+
+/* Flèches */
+.arrow{
+    position:fixed;
+    right:20px;
+    font-size:35px;
+    background:#c0392b;
+    color:white;
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:4;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+}
+
+.arrow-up{
+    bottom:100px;
+}
+
+.arrow-down{
+    bottom:40px;
+}
+
+/* Roses */
+.rose{
+    position:fixed;
+    top:-10px;
+    font-size:24px;
+    animation:fall linear infinite;
+    z-index:1;
+}
+
+@keyframes fall{
+    0%{transform:translateY(-10px) rotate(0deg);opacity:1;}
+    100%{transform:translateY(100vh) rotate(360deg);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope-container" onclick="openLetter()">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+    </div>
+    <p style="color:white;font-size:22px;margin-top:15px;">
+        Clique pour ouvrir la lettre 💌
+    </p>
+</div>
+
+<div class="letter" id="letter">
+    <h1>À Aminata Diagne ❤️</h1>
+    <div id="text"></div>
+    <div class="signature" id="signature"></div>
+</div>
+
+<!-- Flèches -->
+<div class="arrow arrow-up" onclick="scrollUp()">⬆</div>
+<div class="arrow arrow-down" onclick="scrollDown()">⬇</div>
+
+<script>
+
+const message = `Mon amour,
+
+Je t’écris aujourd’hui avec le cœur ouvert.
+
+Je suis sincèrement désolé pour tout ce que j’ai pu faire de mal,
+pour les moments où je n’ai pas été à la hauteur.
+
+Jamais je ne veux être la cause de ta tristesse.
+
+Tu es une femme exceptionnelle.
+Ma paix.
+Ma lumière.
+Ma motivation.
+
+Sans toi, ma vie serait vide.
+Comme un cœur sans battement,
+comme un thiéboudiène sans poisson…
+ça n’a pas de sens ❤️
+
+Je veux grandir pour nous.
+Je veux être plus patient,
+plus mature,
+plus digne de toi.
+
+Je te choisis aujourd’hui.
+Et je te choisirai encore demain.
+Et tous les jours de ma vie.`;
+
+let i = 0;
+function typeWriter(){
+    if(i < message.length){
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter,40);
+    } else {
+        document.getElementById("signature").innerHTML =
+        "Ton mari qui t’aime infiniment ❤️";
+        startRoseRain();
+    }
+}
+
+function openLetter(){
+    document.getElementById("envelope").classList.add("open");
+    document.querySelector(".envelope-container").style.display="none";
+    document.body.style.overflow="hidden";
+    setTimeout(()=>{
+        document.getElementById("letter").classList.add("show");
+        typeWriter();
+    },800);
+}
+
+/* Scroll */
+function scrollUp(){
+    document.getElementById("letter").scrollBy({top:-100, behavior:'smooth'});
+}
+function scrollDown(){
+    document.getElementById("letter").scrollBy({top:100, behavior:'smooth'});
+}
+
+/* Roses */
+function createRose(){
+    const rose=document.createElement("div");
+    rose.classList.add("rose");
+    rose.innerHTML="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.animationDuration=(Math.random()*3+3)+"s";
+    document.body.appendChild(rose);
+    setTimeout(()=>{rose.remove();},6000);
+}
+
+function startRoseRain(){
+    setInterval(createRose,150);
+}
+
+</script>
+
+</body>
+</html>
